@@ -48,7 +48,7 @@ export function RevokeAPIButton({id}: {id: string})
                     </DialogDescription>
                 </DialogHeader>
 
-                <Button onClick={handleRevoke} variant={"destructive"} disabled={isPending} >{isPending? "Revoking" : "Confirm Delete"}</Button>
+                <Button onClick={handleRevoke} variant={"destructive"} disabled={isPending} >{isPending? "Revoking" : "Confirm Revoke"}</Button>
             </DialogContent>
         </Dialog>
     )
