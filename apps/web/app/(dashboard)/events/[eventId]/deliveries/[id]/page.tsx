@@ -1,7 +1,9 @@
 
+import { DataTable } from "@/components/ui/data-table";
 import getSession from "@/lib/session";
 import { prisma } from "@hookrelay/shared";
 import { notFound, redirect } from "next/navigation";
+import { columns } from "./tables/columns";
 
 
 
@@ -21,7 +23,6 @@ export default async function Page({
   
     const eventData = await prisma.delivery.findFirst({
     where: {
-        
         id
     }
    })
@@ -43,14 +44,18 @@ export default async function Page({
     deliveredAt
     } = eventData;
 
-
+    const attemptData = await prisma.deliveryAttempt.findMany({
+        where: {
+            deliveryId: id
+        }
+    })
 
     return(
             <div className="px-8 py-16 container mx-auto max-w-full space-y-8 ">
                 <div>
 
             <div className="space-y-8 ">
-                <h1 className="text-3xl font-bold ">Endpoint Details</h1>
+                <h1 className="text-3xl font-bold ">Delivery Details</h1>
             </div>
             ID: {ID} <br />
             Event ID: {eventId} <br />
@@ -62,6 +67,8 @@ export default async function Page({
             Delivered At: {deliveredAt?.toLocaleDateString()}<br />
             Created At: {createdAt?.toLocaleDateString()} <br />
             </div>
+
+            <DataTable data={attemptData} columns={columns} />
             </div>
         )
 }
